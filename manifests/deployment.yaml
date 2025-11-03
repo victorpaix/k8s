@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apache-hello-world
+  labels:
+    app: apache-hello-world
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: apache-hello-world
+  template:
+    metadata:
+      labels:
+        app: apache-hello-world
+    spec:
+      containers:
+      - name: apache
+        image: localhost:32000/apache-hello-world:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
